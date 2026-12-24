@@ -1,0 +1,12 @@
+{
+  "id": "print-sem-parenteses",
+  "titulo": "O print precisa de parênteses",
+  "mensagem": "SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?",
+  "padrao": "SyntaxError: Missing parentheses in call to 'print'",
+  "explicacao": "No Python 3, o que você quer mostrar vai entre parênteses. Sem eles, é código do antigo Python 2.",
+  "passos": [
+    "Escreva print(...) com o conteúdo dentro dos parênteses."
+  ],
+  "exemplo_errado": "print \"Oi\"",
+  "exemplo_certo": "print(\"Oi\")"
+}

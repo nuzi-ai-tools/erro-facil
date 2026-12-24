@@ -1,0 +1,14 @@
+{
+  "id": "nome-nao-definido",
+  "titulo": "Um nome que o Python não conhece",
+  "mensagem": "NameError: name 'Nome' is not defined. Did you mean: 'nome'?",
+  "padrao": "NameError: name '([^']+)' is not defined",
+  "explicacao": "Você usou \"{1}\", mas esse nome ainda não existe no programa.",
+  "passos": [
+    "Veja se \"{1}\" está escrito igual ao lugar onde foi criado. Maiúsculas e minúsculas contam.",
+    "Confira se ele foi criado antes da linha que o usa.",
+    "Se era para ser um texto, coloque entre aspas."
+  ],
+  "exemplo_errado": "nome = \"Ana\"\nprint(Nome)",
+  "exemplo_certo": "nome = \"Ana\"\nprint(nome)"
+}

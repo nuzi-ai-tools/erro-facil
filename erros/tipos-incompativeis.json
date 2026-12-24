@@ -1,0 +1,14 @@
+{
+  "id": "tipos-incompativeis",
+  "titulo": "Conta com tipos que não combinam",
+  "mensagem": "TypeError: unsupported operand type(s) for +: 'int' and 'str'",
+  "padrao": "TypeError: unsupported operand type\\(s\\) for (\\S+): '([^']+)' and '([^']+)'",
+  "explicacao": "O Python não sabe usar {1} entre um valor do tipo {2} e outro do tipo {3}.",
+  "passos": [
+    "Descubra o tipo de cada valor com print(type(valor)).",
+    "Se um número está guardado como texto (str), converta com int(valor) ou float(valor).",
+    "Se aparecer NoneType, um dos valores está vazio. Veja de onde ele vem."
+  ],
+  "exemplo_errado": "preco = \"10\"\nprint(5 + preco)",
+  "exemplo_certo": "preco = \"10\"\nprint(5 + int(preco))"
+}

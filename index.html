@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erro Fácil: erros de Python em português simples</title>
+<style>
+:root{--fundo:#f3f6f4;--tinta:#14251f;--suave:#51645c;--papel:#fff;--linha:#cbd7d1;--verde:#0b6b4b;--sobre:#fff;--ruim:#b3372b;--term:#10201a;--termtx:#d9f2e6}
+@media (prefers-color-scheme:dark){:root{--fundo:#0d1613;--tinta:#e6f0eb;--suave:#9db3a9;--papel:#15221d;--linha:#2c4038;--verde:#5fd3a5;--sobre:#08251a;--ruim:#ff9b8f;--term:#070d0b;--termtx:#d9f2e6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:40px 20px 64px}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
+h2{font-size:1.65rem;line-height:1.2;margin:0 0 10px}
+h3{font-size:1.05rem;margin:26px 0 8px}
+p{margin:0 0 14px}.suave{color:var(--suave)}
+label{display:block;font-weight:650;margin:28px 0 8px}
+textarea,pre{font:15px/1.55 ui-monospace,Consolas,Menlo,monospace;background:var(--term);color:var(--termtx);border-radius:10px;border:1px solid var(--linha);padding:16px;margin:0}
+textarea{width:100%;min-height:170px;resize:vertical;display:block}
+textarea::placeholder{color:#8fab9e}
+pre{overflow-x:auto}
+.botoes{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 36px}
+button{font:inherit;font-weight:650;border-radius:10px;padding:11px 20px;border:1px solid var(--verde);background:var(--verde);color:var(--sobre);cursor:pointer}
+button.leve{background:transparent;color:var(--verde)}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+#resposta:not(:empty){background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:26px;margin-bottom:40px;overflow-wrap:anywhere}
+.onde{font-weight:650;color:var(--verde)}
+ol{margin:0;padding-left:1.4em}li{margin-bottom:8px}
+.exemplos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.exemplos>div{min-width:0}.exemplos strong{display:block;margin-bottom:6px}
+.errado strong{color:var(--ruim)}.certo strong{color:var(--verde)}
+#lista{list-style:none;padding:0;margin:0;border-top:1px solid var(--linha)}
+#lista li{margin:0;border-bottom:1px solid var(--linha)}
+#lista button{width:100%;text-align:left;background:none;border:0;color:var(--tinta);font-weight:500;padding:12px 4px;border-radius:0}
+#lista button:hover{color:var(--verde)}
+</style>
+</head>
+<body>
+<main>
+<h1>Erro Fácil</h1>
+<p class="suave">Cole o erro que o Python mostrou e veja, em português simples, o que aconteceu e como resolver. O texto não sai do seu computador.</p>
+
+<label for="entrada">Mensagem de erro</label>
+<textarea id="entrada" spellcheck="false" autocapitalize="off" placeholder="NameError: name 'x' is not defined"></textarea>
+<div class="botoes">
+<button id="explicar">Explicar erro</button>
+<button id="exemplo" class="leve">Testar com um exemplo</button>
+</div>
+
+<section id="resposta" aria-live="polite"></section>
+
+<h2>Erros que já conheço</h2>
+<ul id="lista"></ul>
+</main>
+
+<script id="dados" type="application/json">[{"id": "arquivo-nao-encontrado", "titulo": "O arquivo não foi encontrado", "mensagem": "FileNotFoundError: [Errno 2] No such file or directory: 'notas.txt'", "padrao": "FileNotFoundError: \\[Errno 2\\] No such file or directory: (.+)", "explicacao": "O Python procurou {1} e não achou nesse lugar.", "passos": ["Confira o nome do arquivo, incluindo o final (.txt, .csv).", "Veja em que pasta o programa está rodando com: import os; print(os.getcwd())", "Coloque o arquivo nessa pasta ou escreva o caminho completo dele."], "exemplo_errado": "with open(\"notas.txt\") as arquivo:\n    print(arquivo.read())", "exemplo_certo": "from pathlib import Path\n\nif Path(\"notas.txt\").exists():\n    print(Path(\"notas.txt\").read_text())\nelse:\n    print(\"Não achei notas.txt nesta pasta\")"}, {"id": "atributo-nao-existe", "titulo": "Esse valor não tem esse comando", "mensagem": "AttributeError: 'list' object has no attribute 'add'", "padrao": "AttributeError: '([^']+)' object has no attribute '([^']+)'", "explicacao": "Você usou .{2} em um valor do tipo {1}, mas esse tipo não tem nada com esse nome.", "passos": ["Confira se .{2} está escrito certo.", "Veja se o valor é mesmo do tipo que você imagina com print(type(valor)).", "Se o tipo for NoneType, o valor está vazio. Veja de onde ele vem."], "exemplo_errado": "frutas = [\"uva\"]\nfrutas.add(\"kiwi\")", "exemplo_certo": "frutas = [\"uva\"]\nfrutas.append(\"kiwi\")"}, {"id": "chave-nao-existe", "titulo": "Essa chave não existe no dicionário", "mensagem": "KeyError: 'idade'", "padrao": "KeyError: (.+)", "explicacao": "Você procurou {1} no dicionário, mas essa chave não está lá.", "passos": ["Veja as chaves que existem com print(dicionario.keys()).", "Confira se está escrita igual, inclusive maiúsculas e acentos.", "Se a chave pode não existir, use dicionario.get(\"chave\"), que devolve None em vez de dar erro."], "exemplo_errado": "pessoa = {\"nome\": \"Ana\"}\nprint(pessoa[\"idade\"])", "exemplo_certo": "pessoa = {\"nome\": \"Ana\"}\nprint(pessoa.get(\"idade\"))"}, {"id": "divisao-por-zero", "titulo": "Divisão por zero", "mensagem": "ZeroDivisionError: division by zero", "padrao": "ZeroDivisionError: .+", "explicacao": "O programa tentou dividir um número por zero, e essa conta não existe.", "passos": ["Descubra por que o número de baixo está valendo zero.", "Antes de dividir, confira com um if se ele é diferente de zero."], "exemplo_errado": "total = 10\npessoas = 0\nprint(total / pessoas)", "exemplo_certo": "total = 10\npessoas = 0\nif pessoas != 0:\n    print(total / pessoas)\nelse:\n    print(\"Ninguém para dividir\")"}, {"id": "faltou-argumento", "titulo": "Faltou uma informação na função", "mensagem": "TypeError: somar() missing 1 required positional argument: 'b'", "padrao": "TypeError: (\\S+)\\(\\) missing \\d+ required positional arguments?: (.+)", "explicacao": "A função {1} precisa de mais informação do que recebeu. Faltou: {2}.", "passos": ["Veja, na linha que começa com def, o que a função pede.", "Passe os valores que faltam dentro dos parênteses, na mesma ordem."], "exemplo_errado": "def somar(a, b):\n    return a + b\n\nprint(somar(2))", "exemplo_certo": "def somar(a, b):\n    return a + b\n\nprint(somar(2, 3))"}, {"id": "faltou-dois-pontos", "titulo": "Faltou o sinal de dois-pontos", "mensagem": "SyntaxError: expected ':'", "padrao": "SyntaxError: expected ':'", "explicacao": "Linhas que começam com if, else, for, while, def ou class precisam terminar com dois-pontos.", "passos": ["Vá até a linha indicada.", "Coloque : no final dela."], "exemplo_errado": "idade = 20\nif idade > 18\n    print(\"Maior\")", "exemplo_certo": "idade = 20\nif idade > 18:\n    print(\"Maior\")"}, {"id": "faltou-recuo", "titulo": "Faltou espaço no começo da linha", "mensagem": "IndentationError: expected an indented block after 'if' statement on line 1", "padrao": "IndentationError: expected an indented block", "explicacao": "Depois de uma linha que termina com dois-pontos, a próxima precisa começar mais para a direita. É assim que o Python sabe o que está dentro do if, for ou def.", "passos": ["Vá até a linha indicada.", "Coloque 4 espaços no começo dela."], "exemplo_errado": "if True:\nprint(\"Oi\")", "exemplo_certo": "if True:\n    print(\"Oi\")"}, {"id": "juntar-texto-com-numero", "titulo": "Texto e outro tipo não se juntam com +", "mensagem": "TypeError: can only concatenate str (not \"int\") to str", "padrao": "TypeError: can only concatenate str \\(not \"([^\"]+)\"\\) to str", "explicacao": "Você tentou juntar um texto com um valor do tipo {1} usando +. O + só junta texto com texto.", "passos": ["Transforme o valor em texto com str(valor).", "Ou use um f-string: f\"Tenho {idade} anos\"."], "exemplo_errado": "idade = 20\nprint(\"Tenho \" + idade)", "exemplo_certo": "idade = 20\nprint(\"Tenho \" + str(idade))"}, {"id": "modulo-nao-encontrado", "titulo": "O Python não achou uma biblioteca", "mensagem": "ModuleNotFoundError: No module named 'maths'", "padrao": "ModuleNotFoundError: No module named '([^']+)'", "explicacao": "Seu programa pediu a biblioteca \"{1}\", mas o Python não a encontrou. Ou o nome está escrito errado, ou ela não está instalada.", "passos": ["Confira se o nome \"{1}\" está escrito certo no import.", "Se estiver certo, procure a biblioteca em pypi.org para descobrir o nome de instalação. Às vezes ele é diferente: o cv2, por exemplo, se instala como opencv-python.", "Instale pelo terminal com: python -m pip install nome-da-biblioteca"], "exemplo_errado": "import maths\nprint(maths.sqrt(9))", "exemplo_certo": "import math\nprint(math.sqrt(9))"}, {"id": "nao-e-funcao", "titulo": "Parênteses em algo que não é função", "mensagem": "TypeError: 'int' object is not callable", "padrao": "TypeError: '([^']+)' object is not callable", "explicacao": "Você colocou parênteses depois de um valor do tipo {1}, como se ele fosse uma função.", "passos": ["Veja se você deu a uma variável o nome de uma função do Python, como sum, list ou print. Se sim, troque o nome da variável.", "Para pegar um item de uma lista, use colchetes: lista[0]."], "exemplo_errado": "sum = 10\nprint(sum([1, 2]))", "exemplo_certo": "total = 10\nprint(sum([1, 2]))"}, {"id": "nao-fechou", "titulo": "Faltou fechar um parêntese, colchete ou chave", "mensagem": "SyntaxError: '(' was never closed", "padrao": "SyntaxError: '([(\\[{])' was never closed", "explicacao": "Você abriu um {1} e não fechou.", "passos": ["Vá até a linha indicada e encontre o {1} que ficou aberto.", "Coloque o par que fecha: ( com ), [ com ], { com }."], "exemplo_errado": "print(\"Oi\"", "exemplo_certo": "print(\"Oi\")"}, {"id": "nao-virou-numero", "titulo": "Esse texto não vira número inteiro", "mensagem": "ValueError: invalid literal for int() with base 10: '3.5'", "padrao": "ValueError: invalid literal for int\\(\\) with base 10: (.+)", "explicacao": "O int() tentou transformar {1} em número inteiro e não conseguiu.", "passos": ["Confira se o texto tem só números, sem letras, e se não está vazio.", "Para números quebrados, use float() e ponto no lugar da vírgula: \"3.5\"."], "exemplo_errado": "print(int(\"3.5\"))", "exemplo_certo": "print(float(\"3.5\"))"}, {"id": "nome-nao-definido", "titulo": "Um nome que o Python não conhece", "mensagem": "NameError: name 'Nome' is not defined. Did you mean: 'nome'?", "padrao": "NameError: name '([^']+)' is not defined", "explicacao": "Você usou \"{1}\", mas esse nome ainda não existe no programa.", "passos": ["Veja se \"{1}\" está escrito igual ao lugar onde foi criado. Maiúsculas e minúsculas contam.", "Confira se ele foi criado antes da linha que o usa.", "Se era para ser um texto, coloque entre aspas."], "exemplo_errado": "nome = \"Ana\"\nprint(Nome)", "exemplo_certo": "nome = \"Ana\"\nprint(nome)"}, {"id": "none-com-colchetes", "titulo": "O valor está vazio (None)", "mensagem": "TypeError: 'NoneType' object is not subscriptable", "padrao": "TypeError: 'NoneType' object is not subscriptable", "explicacao": "Você usou colchetes em um valor vazio, chamado None. Muitas vezes, uma função terminou sem devolver nada.", "passos": ["Veja de onde vem esse valor.", "Se vem de uma função sua, confira se ela usa return.", "Não guarde o resultado de lista.sort(): ele é sempre None. Use sorted(lista)."], "exemplo_errado": "notas = [3, 1, 2].sort()\nprint(notas[0])", "exemplo_certo": "notas = sorted([3, 1, 2])\nprint(notas[0])"}, {"id": "posicao-nao-existe", "titulo": "Essa posição não existe na lista", "mensagem": "IndexError: list index out of range", "padrao": "IndexError: list index out of range", "explicacao": "Você pediu um item em uma posição que a lista não tem. O Python começa a contar do 0: numa lista de 3 itens, as posições são 0, 1 e 2.", "passos": ["Veja o tamanho da lista com print(len(lista)).", "Para pegar o último item, use lista[-1].", "Confira se a lista não está vazia."], "exemplo_errado": "frutas = [\"uva\", \"kiwi\", \"pera\"]\nprint(frutas[3])", "exemplo_certo": "frutas = [\"uva\", \"kiwi\", \"pera\"]\nprint(frutas[2])"}, {"id": "print-sem-parenteses", "titulo": "O print precisa de parênteses", "mensagem": "SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?", "padrao": "SyntaxError: Missing parentheses in call to 'print'", "explicacao": "No Python 3, o que você quer mostrar vai entre parênteses. Sem eles, é código do antigo Python 2.", "passos": ["Escreva print(...) com o conteúdo dentro dos parênteses."], "exemplo_errado": "print \"Oi\"", "exemplo_certo": "print(\"Oi\")"}, {"id": "recuo-desalinhado", "titulo": "Linhas desalinhadas", "mensagem": "IndentationError: unindent does not match any outer indentation level", "padrao": "IndentationError: unindent does not match any outer indentation level", "explicacao": "O começo desta linha não alinha com nenhuma das linhas acima.", "passos": ["Use sempre 4 espaços para cada nível.", "Não misture Tab com espaços no mesmo arquivo."], "exemplo_errado": "if True:\n    print(\"a\")\n  print(\"b\")", "exemplo_certo": "if True:\n    print(\"a\")\n    print(\"b\")"}, {"id": "recuo-sobrando", "titulo": "Espaço sobrando no começo da linha", "mensagem": "IndentationError: unexpected indent", "padrao": "IndentationError: unexpected indent", "explicacao": "A linha começa mais para a direita do que deveria.", "passos": ["Vá até a linha indicada.", "Apague os espaços do começo até ela alinhar com a linha de cima."], "exemplo_errado": "nome = \"Ana\"\n    print(nome)", "exemplo_certo": "nome = \"Ana\"\nprint(nome)"}, {"id": "texto-sem-aspas-final", "titulo": "Faltou fechar as aspas", "mensagem": "SyntaxError: unterminated string literal (detected at line 1)", "padrao": "SyntaxError: unterminated string literal", "explicacao": "Um texto começou com aspas, mas a linha acabou sem as aspas do final.", "passos": ["Vá até a linha indicada e feche as aspas.", "Use o mesmo tipo nos dois lados: \" com \" ou ' com '.", "Se o texto tem um apóstrofo, use aspas duplas em volta dele."], "exemplo_errado": "print(\"Bom dia)", "exemplo_certo": "print(\"Bom dia\")"}, {"id": "tipos-incompativeis", "titulo": "Conta com tipos que não combinam", "mensagem": "TypeError: unsupported operand type(s) for +: 'int' and 'str'", "padrao": "TypeError: unsupported operand type\\(s\\) for (\\S+): '([^']+)' and '([^']+)'", "explicacao": "O Python não sabe usar {1} entre um valor do tipo {2} e outro do tipo {3}.", "passos": ["Descubra o tipo de cada valor com print(type(valor)).", "Se um número está guardado como texto (str), converta com int(valor) ou float(valor).", "Se aparecer NoneType, um dos valores está vazio. Veja de onde ele vem."], "exemplo_errado": "preco = \"10\"\nprint(5 + preco)", "exemplo_certo": "preco = \"10\"\nprint(5 + int(preco))"}, {"id": "usou-um-igual", "titulo": "Um sinal de igual no lugar de dois", "mensagem": "SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?", "padrao": "SyntaxError: invalid syntax\\. Maybe you meant '==' or ':=' instead of '='\\?", "explicacao": "Um = sozinho guarda um valor. Para comparar duas coisas, use ==.", "passos": ["Vá até a linha indicada.", "Troque = por == na comparação."], "exemplo_errado": "x = 5\nif x = 5:\n    print(\"cinco\")", "exemplo_certo": "x = 5\nif x == 5:\n    print(\"cinco\")"}]</script>
+<script>
+const ERROS = JSON.parse(document.getElementById('dados').textContent);
+const $ = id => document.getElementById(id);
+
+// Procura de baixo para cima, porque o erro que importa fica no final.
+function reconhecer(texto) {
+  const linhas = texto.replace(/\u001b\[[0-9;]*m/g, '').split(/\r?\n/).map(l => l.trim());
+  for (const linha of linhas.reverse()) {
+    for (const erro of ERROS) {
+      const partes = linha.match(new RegExp('^(?:' + erro.padrao + ')'));
+      if (partes) return { erro, partes };
+    }
+    // Um erro que ainda não conhecemos: não explicar outro no lugar dele.
+    if (/^[\w.]*(Error|Exception|Interrupt)\b/.test(linha)) return { desconhecido: linha };
+  }
+  return null;
+}
+
+// Última linha do programa da pessoa, ignorando arquivos de bibliotecas.
+function ondeFoi(texto) {
+  const locais = [...texto.matchAll(/File "([^"]+)", line (\d+)/g)]
+    .filter(m => !/site-packages|[\\/]lib[\\/]|^<frozen/i.test(m[1]));
+  const m = locais.pop();
+  return m ? `Olhe a linha ${m[2]} do arquivo ${m[1].split(/[\\/]/).pop()}.` : '';
+}
+
+const preencher = (frase, partes) => frase.replace(/\{(\d)\}/g, (_, n) => partes[n] ?? '');
+
+function criar(tag, texto, classe) {
+  const el = document.createElement(tag);
+  if (texto) el.textContent = texto;
+  if (classe) el.className = classe;
+  return el;
+}
+
+function aviso(titulo, frase) {
+  $('resposta').replaceChildren(criar('h2', titulo), criar('p', frase));
+}
+
+function mostrar(erro, partes, onde) {
+  const passos = criar('ol');
+  erro.passos.forEach(p => passos.append(criar('li', preencher(p, partes))));
+  const exemplos = criar('div', '', 'exemplos');
+  for (const [classe, nome, codigo] of [['errado', 'Com erro', erro.exemplo_errado], ['certo', 'Corrigido', erro.exemplo_certo]]) {
+    const caixa = criar('div', '', classe);
+    caixa.append(criar('strong', nome), criar('pre', codigo));
+    exemplos.append(caixa);
+  }
+  $('resposta').replaceChildren(criar('h2', erro.titulo), criar('p', preencher(erro.explicacao, partes)),
+    ...(onde ? [criar('p', onde, 'onde')] : []),
+    criar('h3', 'Como resolver'), passos, criar('h3', 'Exemplo'), exemplos);
+}
+
+function explicar() {
+  const texto = $('entrada').value;
+  if (!texto.trim()) return aviso('Cole um erro primeiro', 'Copie a mensagem inteira que apareceu no terminal e cole na caixa acima.');
+  const achado = reconhecer(texto);
+  if (!achado) aviso('Não encontrei um erro de Python aí', 'Confira se você copiou até a última linha. É nela que o Python diz qual foi o erro.');
+  else if (achado.desconhecido) aviso('Ainda não conheço esse erro', 'A mensagem foi: ' + achado.desconhecido);
+  else mostrar(achado.erro, achado.partes, ondeFoi(texto));
+  $('resposta').scrollIntoView({ block: 'nearest' });
+}
+
+$('explicar').onclick = explicar;
+$('exemplo').onclick = () => {
+  $('entrada').value = 'Traceback (most recent call last):\n  File "programa.py", line 2, in <module>\n    print("Tenho " + idade)\nTypeError: can only concatenate str (not "int") to str';
+  explicar();
+};
+for (const erro of [...ERROS].sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'))) {
+  const item = criar('li'), botao = criar('button', erro.titulo);
+  botao.onclick = () => {
+    // Na lista não há mensagem colada, então usamos a mensagem real do exemplo.
+    $('entrada').value = erro.mensagem;
+    explicar();
+  };
+  item.append(botao);
+  $('lista').append(item);
+}
+</script>
+</body>
+</html>

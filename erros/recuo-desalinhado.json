@@ -1,0 +1,13 @@
+{
+  "id": "recuo-desalinhado",
+  "titulo": "Linhas desalinhadas",
+  "mensagem": "IndentationError: unindent does not match any outer indentation level",
+  "padrao": "IndentationError: unindent does not match any outer indentation level",
+  "explicacao": "O começo desta linha não alinha com nenhuma das linhas acima.",
+  "passos": [
+    "Use sempre 4 espaços para cada nível.",
+    "Não misture Tab com espaços no mesmo arquivo."
+  ],
+  "exemplo_errado": "if True:\n    print(\"a\")\n  print(\"b\")",
+  "exemplo_certo": "if True:\n    print(\"a\")\n    print(\"b\")"
+}

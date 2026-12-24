@@ -1,0 +1,13 @@
+{
+  "id": "faltou-dois-pontos",
+  "titulo": "Faltou o sinal de dois-pontos",
+  "mensagem": "SyntaxError: expected ':'",
+  "padrao": "SyntaxError: expected ':'",
+  "explicacao": "Linhas que começam com if, else, for, while, def ou class precisam terminar com dois-pontos.",
+  "passos": [
+    "Vá até a linha indicada.",
+    "Coloque : no final dela."
+  ],
+  "exemplo_errado": "idade = 20\nif idade > 18\n    print(\"Maior\")",
+  "exemplo_certo": "idade = 20\nif idade > 18:\n    print(\"Maior\")"
+}

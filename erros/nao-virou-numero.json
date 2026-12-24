@@ -1,0 +1,13 @@
+{
+  "id": "nao-virou-numero",
+  "titulo": "Esse texto não vira número inteiro",
+  "mensagem": "ValueError: invalid literal for int() with base 10: '3.5'",
+  "padrao": "ValueError: invalid literal for int\\(\\) with base 10: (.+)",
+  "explicacao": "O int() tentou transformar {1} em número inteiro e não conseguiu.",
+  "passos": [
+    "Confira se o texto tem só números, sem letras, e se não está vazio.",
+    "Para números quebrados, use float() e ponto no lugar da vírgula: \"3.5\"."
+  ],
+  "exemplo_errado": "print(int(\"3.5\"))",
+  "exemplo_certo": "print(float(\"3.5\"))"
+}

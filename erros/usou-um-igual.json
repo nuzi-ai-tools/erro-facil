@@ -1,0 +1,13 @@
+{
+  "id": "usou-um-igual",
+  "titulo": "Um sinal de igual no lugar de dois",
+  "mensagem": "SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?",
+  "padrao": "SyntaxError: invalid syntax\\. Maybe you meant '==' or ':=' instead of '='\\?",
+  "explicacao": "Um = sozinho guarda um valor. Para comparar duas coisas, use ==.",
+  "passos": [
+    "Vá até a linha indicada.",
+    "Troque = por == na comparação."
+  ],
+  "exemplo_errado": "x = 5\nif x = 5:\n    print(\"cinco\")",
+  "exemplo_certo": "x = 5\nif x == 5:\n    print(\"cinco\")"
+}

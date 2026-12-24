@@ -1,0 +1,13 @@
+{
+  "id": "divisao-por-zero",
+  "titulo": "Divisão por zero",
+  "mensagem": "ZeroDivisionError: division by zero",
+  "padrao": "ZeroDivisionError: .+",
+  "explicacao": "O programa tentou dividir um número por zero, e essa conta não existe.",
+  "passos": [
+    "Descubra por que o número de baixo está valendo zero.",
+    "Antes de dividir, confira com um if se ele é diferente de zero."
+  ],
+  "exemplo_errado": "total = 10\npessoas = 0\nprint(total / pessoas)",
+  "exemplo_certo": "total = 10\npessoas = 0\nif pessoas != 0:\n    print(total / pessoas)\nelse:\n    print(\"Ninguém para dividir\")"
+}

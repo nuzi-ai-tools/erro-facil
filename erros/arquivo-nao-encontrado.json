@@ -1,0 +1,14 @@
+{
+  "id": "arquivo-nao-encontrado",
+  "titulo": "O arquivo não foi encontrado",
+  "mensagem": "FileNotFoundError: [Errno 2] No such file or directory: 'notas.txt'",
+  "padrao": "FileNotFoundError: \\[Errno 2\\] No such file or directory: (.+)",
+  "explicacao": "O Python procurou {1} e não achou nesse lugar.",
+  "passos": [
+    "Confira o nome do arquivo, incluindo o final (.txt, .csv).",
+    "Veja em que pasta o programa está rodando com: import os; print(os.getcwd())",
+    "Coloque o arquivo nessa pasta ou escreva o caminho completo dele."
+  ],
+  "exemplo_errado": "with open(\"notas.txt\") as arquivo:\n    print(arquivo.read())",
+  "exemplo_certo": "from pathlib import Path\n\nif Path(\"notas.txt\").exists():\n    print(Path(\"notas.txt\").read_text())\nelse:\n    print(\"Não achei notas.txt nesta pasta\")"
+}

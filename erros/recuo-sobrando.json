@@ -1,0 +1,13 @@
+{
+  "id": "recuo-sobrando",
+  "titulo": "Espaço sobrando no começo da linha",
+  "mensagem": "IndentationError: unexpected indent",
+  "padrao": "IndentationError: unexpected indent",
+  "explicacao": "A linha começa mais para a direita do que deveria.",
+  "passos": [
+    "Vá até a linha indicada.",
+    "Apague os espaços do começo até ela alinhar com a linha de cima."
+  ],
+  "exemplo_errado": "nome = \"Ana\"\n    print(nome)",
+  "exemplo_certo": "nome = \"Ana\"\nprint(nome)"
+}

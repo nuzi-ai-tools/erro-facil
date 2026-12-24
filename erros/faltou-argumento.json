@@ -1,0 +1,13 @@
+{
+  "id": "faltou-argumento",
+  "titulo": "Faltou uma informação na função",
+  "mensagem": "TypeError: somar() missing 1 required positional argument: 'b'",
+  "padrao": "TypeError: (\\S+)\\(\\) missing \\d+ required positional arguments?: (.+)",
+  "explicacao": "A função {1} precisa de mais informação do que recebeu. Faltou: {2}.",
+  "passos": [
+    "Veja, na linha que começa com def, o que a função pede.",
+    "Passe os valores que faltam dentro dos parênteses, na mesma ordem."
+  ],
+  "exemplo_errado": "def somar(a, b):\n    return a + b\n\nprint(somar(2))",
+  "exemplo_certo": "def somar(a, b):\n    return a + b\n\nprint(somar(2, 3))"
+}

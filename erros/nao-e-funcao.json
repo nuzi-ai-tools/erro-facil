@@ -1,0 +1,13 @@
+{
+  "id": "nao-e-funcao",
+  "titulo": "Parênteses em algo que não é função",
+  "mensagem": "TypeError: 'int' object is not callable",
+  "padrao": "TypeError: '([^']+)' object is not callable",
+  "explicacao": "Você colocou parênteses depois de um valor do tipo {1}, como se ele fosse uma função.",
+  "passos": [
+    "Veja se você deu a uma variável o nome de uma função do Python, como sum, list ou print. Se sim, troque o nome da variável.",
+    "Para pegar um item de uma lista, use colchetes: lista[0]."
+  ],
+  "exemplo_errado": "sum = 10\nprint(sum([1, 2]))",
+  "exemplo_certo": "total = 10\nprint(sum([1, 2]))"
+}

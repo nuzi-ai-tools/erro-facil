@@ -1,0 +1,14 @@
+{
+  "id": "posicao-nao-existe",
+  "titulo": "Essa posição não existe na lista",
+  "mensagem": "IndexError: list index out of range",
+  "padrao": "IndexError: list index out of range",
+  "explicacao": "Você pediu um item em uma posição que a lista não tem. O Python começa a contar do 0: numa lista de 3 itens, as posições são 0, 1 e 2.",
+  "passos": [
+    "Veja o tamanho da lista com print(len(lista)).",
+    "Para pegar o último item, use lista[-1].",
+    "Confira se a lista não está vazia."
+  ],
+  "exemplo_errado": "frutas = [\"uva\", \"kiwi\", \"pera\"]\nprint(frutas[3])",
+  "exemplo_certo": "frutas = [\"uva\", \"kiwi\", \"pera\"]\nprint(frutas[2])"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "none-com-colchetes",
+  "titulo": "O valor está vazio (None)",
+  "mensagem": "TypeError: 'NoneType' object is not subscriptable",
+  "padrao": "TypeError: 'NoneType' object is not subscriptable",
+  "explicacao": "Você usou colchetes em um valor vazio, chamado None. Muitas vezes, uma função terminou sem devolver nada.",
+  "passos": [
+    "Veja de onde vem esse valor.",
+    "Se vem de uma função sua, confira se ela usa return.",
+    "Não guarde o resultado de lista.sort(): ele é sempre None. Use sorted(lista)."
+  ],
+  "exemplo_errado": "notas = [3, 1, 2].sort()\nprint(notas[0])",
+  "exemplo_certo": "notas = sorted([3, 1, 2])\nprint(notas[0])"
+}

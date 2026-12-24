@@ -1,0 +1,14 @@
+{
+  "id": "chave-nao-existe",
+  "titulo": "Essa chave não existe no dicionário",
+  "mensagem": "KeyError: 'idade'",
+  "padrao": "KeyError: (.+)",
+  "explicacao": "Você procurou {1} no dicionário, mas essa chave não está lá.",
+  "passos": [
+    "Veja as chaves que existem com print(dicionario.keys()).",
+    "Confira se está escrita igual, inclusive maiúsculas e acentos.",
+    "Se a chave pode não existir, use dicionario.get(\"chave\"), que devolve None em vez de dar erro."
+  ],
+  "exemplo_errado": "pessoa = {\"nome\": \"Ana\"}\nprint(pessoa[\"idade\"])",
+  "exemplo_certo": "pessoa = {\"nome\": \"Ana\"}\nprint(pessoa.get(\"idade\"))"
+}

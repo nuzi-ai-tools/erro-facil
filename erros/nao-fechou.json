@@ -1,0 +1,13 @@
+{
+  "id": "nao-fechou",
+  "titulo": "Faltou fechar um parêntese, colchete ou chave",
+  "mensagem": "SyntaxError: '(' was never closed",
+  "padrao": "SyntaxError: '([(\\[{])' was never closed",
+  "explicacao": "Você abriu um {1} e não fechou.",
+  "passos": [
+    "Vá até a linha indicada e encontre o {1} que ficou aberto.",
+    "Coloque o par que fecha: ( com ), [ com ], { com }."
+  ],
+  "exemplo_errado": "print(\"Oi\"",
+  "exemplo_certo": "print(\"Oi\")"
+}

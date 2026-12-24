@@ -1,0 +1,14 @@
+{
+  "id": "texto-sem-aspas-final",
+  "titulo": "Faltou fechar as aspas",
+  "mensagem": "SyntaxError: unterminated string literal (detected at line 1)",
+  "padrao": "SyntaxError: unterminated string literal",
+  "explicacao": "Um texto começou com aspas, mas a linha acabou sem as aspas do final.",
+  "passos": [
+    "Vá até a linha indicada e feche as aspas.",
+    "Use o mesmo tipo nos dois lados: \" com \" ou ' com '.",
+    "Se o texto tem um apóstrofo, use aspas duplas em volta dele."
+  ],
+  "exemplo_errado": "print(\"Bom dia)",
+  "exemplo_certo": "print(\"Bom dia\")"
+}
