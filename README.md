@@ -2,6 +2,8 @@
 
 Cole um erro de Python e receba a explicação e a solução em português simples. Funciona sem internet, sem cadastro e sem IA.
 
+**Use agora:** https://dlcdavilucasdecarvalho-ai.github.io/erro-facil/
+
 ## Como usar
 
 Baixe o projeto e abra o arquivo `index.html` no navegador. Não precisa instalar nada.
