@@ -1,6 +1,7 @@
 {
   "id": "chave-nao-existe",
   "titulo": "Essa chave não existe no dicionário",
+  "categoria": "Listas e dicionários",
   "mensagem": "KeyError: 'idade'",
   "padrao": "KeyError: (.+)",
   "explicacao": "Você procurou {1} no dicionário, mas essa chave não está lá.",

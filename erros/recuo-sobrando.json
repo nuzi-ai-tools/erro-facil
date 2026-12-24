@@ -1,6 +1,7 @@
 {
   "id": "recuo-sobrando",
   "titulo": "Espaço sobrando no começo da linha",
+  "categoria": "Sintaxe",
   "mensagem": "IndentationError: unexpected indent",
   "padrao": "IndentationError: unexpected indent",
   "explicacao": "A linha começa mais para a direita do que deveria.",

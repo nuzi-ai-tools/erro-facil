@@ -1,6 +1,7 @@
 {
   "id": "modulo-nao-encontrado",
   "titulo": "O Python não achou uma biblioteca",
+  "categoria": "Bibliotecas e módulos",
   "mensagem": "ModuleNotFoundError: No module named 'maths'",
   "padrao": "ModuleNotFoundError: No module named '([^']+)'",
   "explicacao": "Seu programa pediu a biblioteca \"{1}\", mas o Python não a encontrou. Ou o nome está escrito errado, ou ela não está instalada.",

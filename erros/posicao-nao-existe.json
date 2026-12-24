@@ -1,6 +1,7 @@
 {
   "id": "posicao-nao-existe",
   "titulo": "Essa posição não existe na lista",
+  "categoria": "Listas e dicionários",
   "mensagem": "IndexError: list index out of range",
   "padrao": "IndexError: list index out of range",
   "explicacao": "Você pediu um item em uma posição que a lista não tem. O Python começa a contar do 0: numa lista de 3 itens, as posições são 0, 1 e 2.",

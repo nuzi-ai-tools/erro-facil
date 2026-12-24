@@ -1,6 +1,7 @@
 {
   "id": "recuo-desalinhado",
   "titulo": "Linhas desalinhadas",
+  "categoria": "Sintaxe",
   "mensagem": "IndentationError: unindent does not match any outer indentation level",
   "padrao": "IndentationError: unindent does not match any outer indentation level",
   "explicacao": "O começo desta linha não alinha com nenhuma das linhas acima.",

@@ -1,6 +1,7 @@
 {
   "id": "juntar-texto-com-numero",
   "titulo": "Texto e outro tipo não se juntam com +",
+  "categoria": "Tipos de dados",
   "mensagem": "TypeError: can only concatenate str (not \"int\") to str",
   "padrao": "TypeError: can only concatenate str \\(not \"([^\"]+)\"\\) to str",
   "explicacao": "Você tentou juntar um texto com um valor do tipo {1} usando +. O + só junta texto com texto.",

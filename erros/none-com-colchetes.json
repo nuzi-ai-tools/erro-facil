@@ -1,6 +1,7 @@
 {
   "id": "none-com-colchetes",
   "titulo": "O valor está vazio (None)",
+  "categoria": "Tipos de dados",
   "mensagem": "TypeError: 'NoneType' object is not subscriptable",
   "padrao": "TypeError: 'NoneType' object is not subscriptable",
   "explicacao": "Você usou colchetes em um valor vazio, chamado None. Muitas vezes, uma função terminou sem devolver nada.",

@@ -1,6 +1,7 @@
 {
   "id": "divisao-por-zero",
   "titulo": "Divisão por zero",
+  "categoria": "Outros",
   "mensagem": "ZeroDivisionError: division by zero",
   "padrao": "ZeroDivisionError: .+",
   "explicacao": "O programa tentou dividir um número por zero, e essa conta não existe.",

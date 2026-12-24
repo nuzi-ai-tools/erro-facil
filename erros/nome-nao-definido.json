@@ -1,6 +1,7 @@
 {
   "id": "nome-nao-definido",
   "titulo": "Um nome que o Python não conhece",
+  "categoria": "Variáveis e nomes",
   "mensagem": "NameError: name 'Nome' is not defined. Did you mean: 'nome'?",
   "padrao": "NameError: name '([^']+)' is not defined",
   "explicacao": "Você usou \"{1}\", mas esse nome ainda não existe no programa.",

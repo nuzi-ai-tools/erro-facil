@@ -1,6 +1,7 @@
 {
   "id": "nao-e-funcao",
   "titulo": "Parênteses em algo que não é função",
+  "categoria": "Funções",
   "mensagem": "TypeError: 'int' object is not callable",
   "padrao": "TypeError: '([^']+)' object is not callable",
   "explicacao": "Você colocou parênteses depois de um valor do tipo {1}, como se ele fosse uma função.",

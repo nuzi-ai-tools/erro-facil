@@ -1,6 +1,7 @@
 {
   "id": "arquivo-nao-encontrado",
   "titulo": "O arquivo não foi encontrado",
+  "categoria": "Arquivos e caminhos",
   "mensagem": "FileNotFoundError: [Errno 2] No such file or directory: 'notas.txt'",
   "padrao": "FileNotFoundError: \\[Errno 2\\] No such file or directory: (.+)",
   "explicacao": "O Python procurou {1} e não achou nesse lugar.",

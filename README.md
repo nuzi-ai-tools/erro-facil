@@ -2,7 +2,7 @@
 
 Cole um erro de Python e receba a explicação e a solução em português simples. Funciona sem internet, sem cadastro e sem IA.
 
-**Use agora:** https://dlcdavilucasdecarvalho-ai.github.io/erro-facil/
+**Use agora:** https://nuzi-ai-tools.github.io/erro-facil/
 
 ## Como usar
 
@@ -20,6 +20,7 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não precisa instala
 |---|---|
 | `id` | O nome do arquivo, sem `.json` |
 | `titulo` | O problema em poucas palavras |
+| `categoria` | Uma destas: Sintaxe, Variáveis e nomes, Tipos de dados, Listas e dicionários, Funções, Bibliotecas e módulos, Arquivos e caminhos ou Outros |
 | `mensagem` | A última linha que o Python mostra ao rodar `exemplo_errado` |
 | `padrao` | Expressão regular que reconhece a mensagem |
 | `explicacao` | O que aconteceu. `{1}` é trocado pelo primeiro trecho entre parênteses do `padrao` |

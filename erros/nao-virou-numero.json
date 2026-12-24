@@ -1,6 +1,7 @@
 {
   "id": "nao-virou-numero",
   "titulo": "Esse texto não vira número inteiro",
+  "categoria": "Tipos de dados",
   "mensagem": "ValueError: invalid literal for int() with base 10: '3.5'",
   "padrao": "ValueError: invalid literal for int\\(\\) with base 10: (.+)",
   "explicacao": "O int() tentou transformar {1} em número inteiro e não conseguiu.",

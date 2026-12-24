@@ -1,6 +1,7 @@
 {
   "id": "nao-fechou",
   "titulo": "Faltou fechar um parêntese, colchete ou chave",
+  "categoria": "Sintaxe",
   "mensagem": "SyntaxError: '(' was never closed",
   "padrao": "SyntaxError: '([(\\[{])' was never closed",
   "explicacao": "Você abriu um {1} e não fechou.",

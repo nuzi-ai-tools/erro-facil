@@ -1,6 +1,7 @@
 {
   "id": "atributo-nao-existe",
   "titulo": "Esse valor não tem esse comando",
+  "categoria": "Tipos de dados",
   "mensagem": "AttributeError: 'list' object has no attribute 'add'",
   "padrao": "AttributeError: '([^']+)' object has no attribute '([^']+)'",
   "explicacao": "Você usou .{2} em um valor do tipo {1}, mas esse tipo não tem nada com esse nome.",

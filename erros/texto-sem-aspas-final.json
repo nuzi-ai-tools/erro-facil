@@ -1,6 +1,7 @@
 {
   "id": "texto-sem-aspas-final",
   "titulo": "Faltou fechar as aspas",
+  "categoria": "Sintaxe",
   "mensagem": "SyntaxError: unterminated string literal (detected at line 1)",
   "padrao": "SyntaxError: unterminated string literal",
   "explicacao": "Um texto começou com aspas, mas a linha acabou sem as aspas do final.",

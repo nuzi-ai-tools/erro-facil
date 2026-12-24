@@ -1,6 +1,7 @@
 {
   "id": "tipos-incompativeis",
   "titulo": "Conta com tipos que não combinam",
+  "categoria": "Tipos de dados",
   "mensagem": "TypeError: unsupported operand type(s) for +: 'int' and 'str'",
   "padrao": "TypeError: unsupported operand type\\(s\\) for (\\S+): '([^']+)' and '([^']+)'",
   "explicacao": "O Python não sabe usar {1} entre um valor do tipo {2} e outro do tipo {3}.",

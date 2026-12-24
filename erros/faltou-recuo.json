@@ -1,6 +1,7 @@
 {
   "id": "faltou-recuo",
   "titulo": "Faltou espaço no começo da linha",
+  "categoria": "Sintaxe",
   "mensagem": "IndentationError: expected an indented block after 'if' statement on line 1",
   "padrao": "IndentationError: expected an indented block",
   "explicacao": "Depois de uma linha que termina com dois-pontos, a próxima precisa começar mais para a direita. É assim que o Python sabe o que está dentro do if, for ou def.",

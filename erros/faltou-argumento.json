@@ -1,6 +1,7 @@
 {
   "id": "faltou-argumento",
   "titulo": "Faltou uma informação na função",
+  "categoria": "Funções",
   "mensagem": "TypeError: somar() missing 1 required positional argument: 'b'",
   "padrao": "TypeError: (\\S+)\\(\\) missing \\d+ required positional arguments?: (.+)",
   "explicacao": "A função {1} precisa de mais informação do que recebeu. Faltou: {2}.",

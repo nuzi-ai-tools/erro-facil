@@ -1,6 +1,7 @@
 {
   "id": "usou-um-igual",
   "titulo": "Um sinal de igual no lugar de dois",
+  "categoria": "Sintaxe",
   "mensagem": "SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?",
   "padrao": "SyntaxError: invalid syntax\\. Maybe you meant '==' or ':=' instead of '='\\?",
   "explicacao": "Um = sozinho guarda um valor. Para comparar duas coisas, use ==.",
